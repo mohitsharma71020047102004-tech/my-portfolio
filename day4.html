@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dinasours</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f3e8;
+            color: #243b53;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 32px 18px;
+            background:
+                radial-gradient(circle at 15% 20%, #dff2e3 0, transparent 28%),
+                radial-gradient(circle at 85% 80%, #f7e8c8 0, transparent 30%),
+                #f5f3e8;
+        }
+
+        .outer-frame {
+            width: min(100%, 900px);
+            padding: 14px;
+            border: 3px solid #315c8c;
+            border-radius: 10px;
+            background: #fffdf7;
+            box-shadow: 0 16px 40px #243b5320;
+        }
+
+        .inner-panel {
+            min-height: 430px;
+            padding: clamp(22px, 5vw, 46px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 36px;
+            border: 3px solid #315c8c;
+            border-radius: 30px;
+            background: #fffef9;
+        }
+
+        .dino-heading {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(14px, 3vw, 28px);
+        }
+
+        .dino-heading h1 {
+            margin: 0;
+            color: #315c8c;
+            font-size: clamp(19px, 3.6vw, 34px);
+            font-weight: 800;
+            letter-spacing: 0.045em;
+            white-space: nowrap;
+        }
+
+        .dino-gallery {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .dino-tile {
+            min-width: 0;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 2px solid #315c8c;
+            border-radius: 9px;
+            background: #eaf5ee;
+        }
+
+        .dino-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 108px minmax(0, 1fr);
+            align-items: center;
+            gap: 18px;
+        }
+
+        .row-label {
+            color: #315c8c;
+            font-size: clamp(22px, 3.5vw, 30px);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+
+        .buy-box {
+            min-height: 66px;
+            border: 3px solid #315c8c;
+            border-radius: 10px;
+            background: #f7faf8;
+        }
+
+        .friend-boxes {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr;
+            gap: clamp(14px, 5vw, 54px);
+            align-items: center;
+        }
+
+        .friend-box {
+            height: 52px;
+            border: 3px solid #315c8c;
+            border-radius: 9px;
+            background: #f7faf8;
+        }
+
+        .thanks-wrap {
+            display: grid;
+            place-items: center;
+            padding-top: 4px;
+        }
+
+        .thanks-box {
+            position: relative;
+            width: min(100%, 400px);
+            min-height: 96px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 3px solid #315c8c;
+            border-radius: 8px;
+            background:
+                repeating-linear-gradient(
+                    110deg,
+                    transparent 0,
+                    transparent 45px,
+                    #315c8c 46px,
+                    #315c8c 49px,
+                    transparent 50px,
+                    transparent 65px
+                ),
+                #f4f7ef;
+        }
+
+        .thanks-box span {
+            position: relative;
+            z-index: 1;
+            padding: 4px 10px;
+            color: #243b53;
+            background: #f4f7efdd;
+            font-size: clamp(25px, 5vw, 38px);
+            font-weight: 800;
+            letter-spacing: 0.28em;
+            text-indent: 0.28em;
+        }
+
+        @media (max-width: 560px) {
+            .outer-frame {
+                padding: 8px;
+            }
+
+            .inner-panel {
+                min-height: 390px;
+                padding: 22px 16px;
+                gap: 30px;
+                border-radius: 22px;
+            }
+
+            .dino-heading {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .dino-heading h1 {
+                text-align: center;
+            }
+
+            .dino-tile {
+                height: 58px;
+            }
+
+            .form-row {
+                grid-template-columns: 78px minmax(0, 1fr);
+                gap: 10px;
+            }
+
+            .buy-box {
+                min-height: 58px;
+            }
+
+            .friend-boxes {
+                gap: 10px;
+            }
+
+            .friend-box {
+                height: 46px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="outer-frame">
+        <section class="inner-panel" aria-label="Dinasours design">
+            <header class="dino-heading">
+                <h1>DINASOURS</h1>
+                <div class="dino-gallery" aria-label="Dinosaur pictures">
+                    <div class="dino-tile">
+                        <img src="assets/dinosaurs/chilantaisaurus.jpg" alt="Chilantaisaurus skeleton on display" loading="lazy">
+                    </div>
+                    <div class="dino-tile">
+                        <img src="assets/dinosaurs/psittacosaurus-1.jpg" alt="Psittacosaurus skeleton in a museum" loading="lazy">
+                    </div>
+                    <div class="dino-tile">
+                        <img src="assets/dinosaurs/psittacosaurus-2.jpg" alt="Another view of a Psittacosaurus skeleton" loading="lazy">
+                    </div>
+                    <div class="dino-tile">
+                        <img src="assets/dinosaurs/dinosaur-skeletons.jpg" alt="Dinosaur fossil skeletons on display" loading="lazy">
+                    </div>
+                    <div class="dino-tile">
+                        <img src="assets/dinosaurs/dinosaur-museum.jpg" alt="Dinosaur skeleton in a natural history museum" loading="lazy">
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-row">
+                <div class="row-label">BUY</div>
+                <div class="buy-box" aria-hidden="true"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="row-label">FRND</div>
+                <div class="friend-boxes" aria-hidden="true">
+                    <div class="friend-box"></div>
+                    <div class="friend-box"></div>
+                    <div class="friend-box"></div>
+                </div>
+            </div>
+
+            <div class="thanks-wrap">
+                <div class="thanks-box" aria-label="THANKS">
+                    <span>THANKS</span>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

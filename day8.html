@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Day 8: Animated Micro-Interactions</title>
+    <style>
+        /* 👑 GLOBAL STYLE ENGINE (Tokens from Day 7) */
+        :root {
+            --bg-main: #f8e8f4;        /* Deep slate dark background */
+            --bg-card: #000000;        /* Lighter card color panel */
+            --text-main: #632e2e;      /* Pure white headline text */
+            --text-muted: #73fc03;     /* Soft secondary gray text */
+            --accent-color: #f0d90c;   /* Sky blue signature brand color */
+            --hover-accent: #1006c9;   /* Deeper ocean blue for hover state */
+            --card-radius: 12px;       
+            --box-padding: 24px;       
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .dashboard-header {
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 16px;
+        }
+
+        .title {
+            color: var(--accent-color);
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        /* 2D Grid Layout Engine from Day 4 */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* 👑 THE ANIMATED CARD MODULE */
+        .metric-card {
+            background-color: var(--bg-card);
+            border: 1px solid #334155;
+            padding: var(--box-padding);      
+            border-radius: var(--card-radius); 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+
+            /* ⚡ THE TEMPORAL SMOOTHING KNOB: Tells the card to morph smoothly over 0.3 seconds */
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* ⚡ THE HOVER TRIGGER: What happens when the mouse touches the card */
+        .metric-card:hover {
+            transform: translateY(-8px);       /* Lifts the card upwards vertically by 8 pixels */
+            border-color: var(--accent-color);  /* Lights up the border line to sky blue */
+            box-shadow: 0 12px 20px rgba(56, 189, 248, 0.2); /* Casts a beautiful glowing blue shadow */
+        }
+
+        .card-label {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* 👑 THE ANIMATED STATUS BADGE */
+        .status-badge {
+            display: inline-block;
+            background-color: var(--bg-main);
+            color: var(--accent-color);
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            
+            /* Smooth color transition engine */
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        /* Hovering on the card changes the badge inside it! */
+        .metric-card:hover .status-badge {
+            background-color: var(--accent-color); /* Inverts background to vivid blue */
+            color: var(--bg-main);                 /* Turns text dark blue */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dashboard Content Header -->
+    <header class="dashboard-header">
+        <h1 class="title">⚡ Animated Interaction Hub</h1>
+        <p style="color: var(--text-muted); margin: 0;">Day 8: Testing CSS Micro-Interactions & State Transitions.</p>
+    </header>
+
+    <!-- Visual Interactive Dashboard Grid -->
+    <main class="metrics-grid">
+
+        <!-- Card Unit 1 -->
+        <article class="metric-card">
+            <div class="card-label">Server Database Payload</div>
+            <div class="card-value">94.2k</div>
+            <div class="status-badge">FastAPI Active</div>
+        </article>
+
+        <!-- Card Unit 2 -->
+        <article class="metric-card">
+            <div class="card-label">Global Processing Speed</div>
+            <div class="card-value">12 ms</div>
+            <div class="status-badge">SQL Optimized</div>
+        </article>
+
+        <!-- Card Unit 3 -->
+        <article class="metric-card">
+            <div class="card-label">Active Client Connections</div>
+            <div class="card-value">1,482</div>
+            <div class="status-badge">Frontend Secure</div>
+        </article>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Wireless Factory | Wireless Essentials</title>
+        <STYLE>
+        BODY { BACKGROUND-COLOR: #edf2f1;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        box-sizing: border-box;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+        } /* Our custom Amazon product card box container */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            width: 100%;
+            max-width: 1440px;
+        }
+        .site-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            padding: 0 4px 8px;
+        }
+        .eyebrow {
+            margin: 0;
+            color: #526965;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .site-title {
+            margin: 8px 0 0;
+            color: #173d38;
+            font-size: 48px;
+            line-height: 1;
+        }
+        .site-subtitle {
+            margin: 12px 0 0;
+            color: #526965;
+            font-size: 16px;
+        }
+        .why-link {
+            padding-bottom: 6px;
+            border-bottom: 2px solid #f6c945;
+            color: #173d38;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .why-link:hover { color: #526965; }
+        .product-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            align-items: stretch;
+            row-gap: 24px;
+        }
+        @media (max-width: 600px) {
+            .site-title { font-size: 38px; }
+        }
+        .amazon-box {
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            border: 20px solid #b8d6cc;
+            box-sizing: border-box;
+            width: min(100%, 360px);
+            padding: 20px 24px 32px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(24, 55, 50, 0.12);
+        }
+
+        .item-title {
+            font-size: 20px;
+            color: #173d38;
+            font-weight: 700;
+            margin-bottom: 12px;
+            margin-top: 0;       /* External margin separating title from details */
+        }
+        .item-desc {
+            font-size: 17px;
+            color: #526965;
+            margin-bottom: 25px;
+            margin-top: 0;
+            line-height: 1.4;
+        }
+
+        .cart-btn {
+            background-color: #f6c945;
+            border: 1px solid #bd8d1b;
+            width: 100%;               /* Stretches button evenly inside the box layout */
+            box-sizing: border-box;
+            padding: 20px;             /* Internal padding forming a thick touch target */
+            border-radius: 10px;
+            color: #34280b;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;           /* Forces arrow to drop down into a hand pointer pointer */
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="product-list">
+        <header class="site-header">
+            <div>
+                <p class="eyebrow">Wireless essentials for everyday life</p>
+                <h1 class="site-title">Wireless Factory</h1>
+                <p class="site-subtitle">Find the right connection for work, home, and everywhere in between.</p>
+            </div>
+            <a class="why-link" href="wireless-importance.html">Why wireless?</a>
+        </header>
+        <div class="product-row">
+            <div class="amazon-box">
+                <h2 class="item-title">Wireless Mouse</h2>
+                <p class="item-desc">Ergonomic tracking device with optimized optical sensor parameters.</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+            <div class="amazon-box">
+                <h2 class="item-title">Wireless Headphone</h2>
+                <p class="item-desc">Immersive audio experience with noise cancellation technology.</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-row">
+            <div class="amazon-box">
+                <h2 class="item-title">Wireless Keyboard</h2>
+                <p class="item-desc">Type comfortably with a reliable wireless connection and long battery life.</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+            <div class="amazon-box">
+                <h2 class="item-title">Wireless Earbuds</h2>
+                <p class="item-desc">Enjoy clear sound, a secure fit, and easy listening on the go.</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+            <div class="amazon-box">
+                <h2 class="item-title">Bluetooth Speaker</h2>
+                <p class="item-desc">Bring powerful wireless sound to your home or outdoor adventures.</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

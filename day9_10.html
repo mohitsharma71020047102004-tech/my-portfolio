@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- 🚨 The System Screen Viewport Sensor (Day 9 Missing Link) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 9-10: Combined Architecture</title>
+    <style>
+        /* 👑 STYLE VAULT TOKENS */
+        :root {
+            --bg-deep: #0f172a;        /* Main dark slate space */
+            --bg-panel: #1e293b;       /* Card container panels */
+            --accent-orange: #f97316;  /* Vivid brand highlight */
+            --text-white: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            font-family: Arial, sans-serif;
+            padding: 20px;             /* Base cushioning for mobile screens */
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .portal-envelope {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Top Title Branding Panel */
+        .portal-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 20px;
+        }
+
+        .portal-title {
+            color: var(--accent-orange);
+            font-size: 26px;
+            margin: 0 0 8px 0;
+        }
+
+        /* 📱 MOBILE VIEW: Elements stack vertically down a 1-column column track by default */
+        .portal-layout-matrix {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .main-stream-card {
+            background-color: var(--bg-panel);
+            border: 1px solid #334155;
+            padding: 24px;
+            border-radius: 10px;
+        }
+
+        .sidebar-control-card {
+            background-color: #020617; /* Contrasting deep black control deck */
+            border: 1px solid #1e293b;
+            padding: 24px;
+            border-radius: 10px;
+        }
+
+        /* 💻 LAPTOP BREAKPOINT OVERRIDE: Active only when window width hits 768px */
+        @media (min-width: 768px) {
+            body {
+                padding: 40px;         /* Expands workspace space cushions on wide monitors */
+            }
+
+            .portal-title {
+                font-size: 34px;       /* Enhances main text size dynamically */
+            }
+
+            /* Switches vertical layout into an asymmetric side-by-side grid tracking layout */
+            .portal-layout-matrix {
+                display: grid;
+                grid-template-columns: 2.5fr 1fr; /* Main card takes 2.5 shares, sidebar takes 1 share */
+                gap: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-envelope">
+        
+        <!-- Semantic Header Block -->
+        <header class="portal-header">
+            <h1 class="portal-title">🛡️ Velocity Systems Control</h1>
+            <p style="color: var(--text-dim); margin: 0;">Processing Phase 1 Core Layout Frameworks Live Over Viewports.</p>
+        </header>
+
+        <!-- The Responsive Grid Layout Workspace -->
+        <div class="portal-layout-matrix">
+            
+            <!-- Left Primary Data Stream Module -->
+            <main class="main-stream-card">
+                <h2 style="margin-top: 0;">Primary Ingest Operations</h2>
+                <p>This massive content panel handles all main user interfaces and structural dashboards. On small phone screens, it fills the width vertically. On wide MacBook Air screens, it automatically locks cleanly to the left, distributing the layout space proportionally with the utility side panel.</p>
+            </main>
+
+            <!-- Right Infrastructure Variables Dashboard -->
+            <aside class="sidebar-control-card">
+                <h3 style="color: var(--accent-orange); margin-top: 0;">System Actions</h3>
+                <p style="font-size: 14px; color: var(--text-dim);">Status: Encryption Active</p>
+                <p style="font-size: 14px; color: var(--text-dim);">Server Node: Local Network</p>
+            </aside>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Day 3: Flexbox Grid Layout</title>
+    <style>
+        body {
+            background-color: #0f172a; /* Sleek deep dark page background */
+            font-family: Arial, sans-serif;
+            padding: 80px;
+        }
+
+        /* 👑 THE PARENT CONTAINER (The Flex Engine) */
+        .layout-container {
+            display: flex;             /* Activates the horizontal layout engine */
+            justify-content: center;   /* Centers the entire block of cards on the screen */
+            gap: 70px;                 /* Automatically spaces the cards apart evenly */
+            flex-wrap: wrap;           /* Allows cards to wrap down on small screens */
+        }
+
+        /* THE CHILD CARDS (Our individual item boxes) */
+        .product-card {
+            background-color: #1e293b; /* Premium slate dark card color */
+            border: 1px solid #334155;
+            width: 260px;              /* Fixed box width */
+            padding: 20px;             /* Internal airbag cushion from Day 2 */
+            border-radius: 12px;       /* Rounded visual smooth edges */
+            color: white;
+        }
+
+        .title {
+            font-size: 1px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #38bdf8;            /* Vibrant sky blue accent for price font */
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .action-btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- The Parent Box holding our multi-card display row -->
+    <div class="layout-container">
+
+        <!-- Card 1 -->
+        <div class="product-card">
+            <h3 class="title">Wireless Keyboard</h3>
+            <div class="price">$49.99</div>
+            <button class="action-btn">View Details</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card">
+            <h3 class="title">Ergonomic Mouse</h3>
+            <div class="price">$29.99</div>
+            <button class="action-btn">View Details</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card">
+            <h3 class="title">4K Monitor Screen</h3>
+            <div class="price">$299.99</div>
+            <button class="action-btn">View Details</button>
+        </div>
+
+    </div>
+
+</body>
+</html>

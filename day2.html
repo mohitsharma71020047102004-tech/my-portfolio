@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Visual Security Gate</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+        .box {
+            background-color: #1e1e1e;
+            padding: 30px;
+            display: inline-block;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007aff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>🔒 Smart Security Gate</h2>
+        <p>Please enter your age below to test access:</p>
+        
+        <input type="number" id="userAge" placeholder="Enter age here">
+        <button onclick="checkGateAccess()">Check Access</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <!-- The Logic Engine -->
+    <script>
+        function checkGateAccess() {
+            // Get the value from the user input box
+            let ageInput = document.getElementById("userAge").value;
+            let resultDisplay = document.getElementById("result");
+
+            // Make sure the input isn't empty
+            if (ageInput === "") {
+                resultDisplay.innerText = "Please type a number first!";
+                resultDisplay.style.color = "orange";
+                return;
+            }
+
+            let age = Number(ageInput);
+
+            // Your Python logic translated into JavaScript:
+            if (age >= 18) {
+                resultDisplay.innerText = "Access Granted. Welcome inside!";
+                resultDisplay.style.color = "#4cd964"; // Green text
+            } else if (age >= 13) {
+                resultDisplay.innerText = "Access Denied. You need a parent with you.";
+                resultDisplay.style.color = "#ffcc00"; // Yellow text
+            } else {
+                resultDisplay.innerText = "Access Denied. You are too young.";
+                resultDisplay.style.color = "#ff3b30"; // Red text
+            }
+        }
+    </script>
+
+</body>
+</html>

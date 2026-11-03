@@ -1,0 +1,446 @@
+<!doctype html>k<!DOCTYPE html>
+<html>
+<head>
+    <title>Day 3: Flexbox Grid Layout</title>
+    <style>
+        body {
+            background-color: #0f172a; /* Sleek deep dark page background */
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        /* 👑 THE PARENT CONTAINER (The Flex Engine) */
+        .layout-container {
+            display: flex;             /* Activates the horizontal layout engine */
+            justify-content: center;   /* Centers the entire block of cards on the screen */
+            gap: 24px;                 /* Automatically spaces the cards apart evenly */
+            flex-wrap: wrap;           /* Allows cards to wrap down on small screens */
+        }
+
+        /* THE CHILD CARDS (Our individual item boxes) */
+        .product-card {
+            background-color: #1e293b; /* Premium slate dark card color */
+            border: 1px solid #334155;
+            width: 260px;              /* Fixed box width */
+            padding: 20px;             /* Internal airbag cushion from Day 2 */
+            border-radius: 12px;       /* Rounded visual smooth edges */
+            color: white;
+        }
+
+        .title {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #38bdf8;            /* Vibrant sky blue accent for price font */
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .action-btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- The Parent Box holding our multi-card display row -->
+    <div class="layout-container">
+
+        <!-- Card 1 -->
+        <div class="product-card">
+            <h3 class="title">Wireless Keyboard</h3>
+            <div class="price">$49.99</div>
+            <button class="action-btn">View Details</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card">
+            <h3 class="title">Ergonomic Mouse</h3>
+            <div class="price">$29.99</div>
+            <button class="action-btn">View Details</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card">
+            <h3 class="title">4K Monitor Screen</h3>
+            <div class="price">$299.99</div>
+            <button class="action-btn">View Details</button>
+        </div>
+
+    </div>
+
+</body>
+</html>
+vkkvvk
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101312">
+	<title>Calculator</title>
+	<style>
+		:root {
+			color-scheme: dark;
+			--page: #101312;
+			--panel: #191e1c;
+			--panel-edge: #303834;
+			--key: #252c29;
+			--key-hover: #333c37;
+			--text: #f2f5f1;
+			--muted: #96a19a;
+			--accent: #c5f36b;
+			--accent-ink: #202819;
+			--operator: #354239;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			min-height: 100vh;
+			min-height: 100svh;
+			margin: 0;
+			display: grid;
+			place-items: center;
+			padding: 24px;
+			color: var(--text);
+			background-color: var(--page);
+			background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+			background-size: 36px 36px;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		}
+
+		.calculator {
+			width: min(100%, 360px);
+			padding: 20px;
+			border: 1px solid var(--panel-edge);
+			border-radius: 12px;
+			background: var(--panel);
+			box-shadow: 0 24px 70px rgba(0, 0, 0, .38);
+			animation: arrive 420ms ease-out both;
+		}
+
+		.topline {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin: 0 2px 16px;
+			color: var(--muted);
+			font-family: ui-sans-serif, system-ui, sans-serif;
+			font-size: 11px;
+			font-weight: 650;
+			letter-spacing: 0;
+			text-transform: uppercase;
+		}
+
+		.status {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
+		}
+
+		.status::before {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: var(--accent);
+			content: "";
+		}
+
+		.display {
+			min-height: 118px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			align-items: flex-end;
+			overflow: hidden;
+			margin-bottom: 16px;
+			padding: 16px;
+			border: 1px solid #2a322e;
+			border-radius: 8px;
+			background: #111614;
+			text-align: right;
+		}
+
+		.expression {
+			width: 100%;
+			min-height: 20px;
+			overflow: hidden;
+			color: var(--muted);
+			font-size: 13px;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.value {
+			width: 100%;
+			overflow: hidden;
+			margin-top: 5px;
+			font-size: clamp(34px, 10vw, 46px);
+			font-variant-numeric: tabular-nums;
+			letter-spacing: 0;
+			line-height: 1.12;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.keys {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 9px;
+		}
+
+		button {
+			min-width: 0;
+			aspect-ratio: 1.2;
+			border: 1px solid transparent;
+			border-radius: 7px;
+			color: var(--text);
+			background: var(--key);
+			font: inherit;
+			font-size: 19px;
+			cursor: pointer;
+			transition: background-color 120ms ease, transform 120ms ease, border-color 120ms ease;
+			-webkit-tap-highlight-color: transparent;
+		}
+
+		button:hover { background: var(--key-hover); }
+		button:active { transform: scale(.96); }
+		button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+		.utility {
+			color: #d1d9d2;
+			background: #303833;
+			font-family: ui-sans-serif, system-ui, sans-serif;
+			font-size: 14px;
+			font-weight: 650;
+		}
+
+		.operator { background: var(--operator); }
+		.operator[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+		.zero { grid-column: span 2; aspect-ratio: auto; }
+
+		.equals {
+			color: var(--accent-ink);
+			background: var(--accent);
+			font-size: 23px;
+			font-weight: 750;
+		}
+
+		.equals:hover { background: #d5fa91; }
+
+		@keyframes arrive {
+			from { opacity: 0; transform: translateY(10px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		@media (max-width: 400px) {
+			body { padding: 14px; }
+			.calculator { padding: 16px; }
+			.keys { gap: 7px; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+		}
+	</style>
+</head>
+<body>
+	<main class="calculator" aria-label="Calculator">
+		<div class="topline">
+			<span>Calculator</span>
+			<span class="status">Ready</span>
+		</div>
+		<section class="display" aria-live="polite" aria-atomic="true">
+			<div class="expression" id="expression"></div>
+			<output class="value" id="display">0</output>
+		</section>
+		<div class="keys" aria-label="Calculator keypad">
+			<button class="utility" type="button" data-action="clear" aria-label="All clear">AC</button>
+			<button class="utility" type="button" data-action="sign" aria-label="Change sign">+/-</button>
+			<button class="utility" type="button" data-action="percent" aria-label="Percent">%</button>
+			<button class="operator" type="button" data-operator="/" aria-label="Divide">÷</button>
+
+			<button type="button" data-digit="7">7</button>
+			<button type="button" data-digit="8">8</button>
+			<button type="button" data-digit="9">9</button>
+			<button class="operator" type="button" data-operator="*" aria-label="Multiply">×</button>
+
+			<button type="button" data-digit="4">4</button>
+			<button type="button" data-digit="5">5</button>
+			<button type="button" data-digit="6">6</button>
+			<button class="operator" type="button" data-operator="-" aria-label="Subtract">−</button>
+
+			<button type="button" data-digit="1">1</button>
+			<button type="button" data-digit="2">2</button>
+			<button type="button" data-digit="3">3</button>
+			<button class="operator" type="button" data-operator="+" aria-label="Add">+</button>
+
+			<button class="zero" type="button" data-digit="0">0</button>
+			<button type="button" data-action="decimal" aria-label="Decimal point">.</button>
+			<button class="equals" type="button" data-action="equals" aria-label="Equals">=</button>
+		</div>
+	</main>
+	<script>
+		const display = document.querySelector("#display");
+		const expression = document.querySelector("#expression");
+		const keys = document.querySelector(".keys");
+		let currentValue = "0";
+		let storedValue = null;
+		let pendingOperator = null;
+		let shouldStartNewValue = false;
+		let lastOperator = null;
+		let lastOperand = null;
+		let expressionText = "";
+
+		function render() {
+			display.textContent = currentValue;
+			expression.textContent = storedValue !== null && pendingOperator
+				? `${formatNumber(storedValue)} ${operatorSymbol(pendingOperator)}`
+				: expressionText;
+			keys.querySelectorAll("[data-operator]").forEach((button) => {
+				button.setAttribute("aria-pressed", String(button.dataset.operator === pendingOperator));
+			});
+		}
+
+		function formatNumber(number) {
+			return Number.isInteger(number) ? String(number) : String(Number(number.toPrecision(12)));
+		}
+
+		function operatorSymbol(operator) {
+			return operator === "*" ? "×" : operator === "/" ? "÷" : operator === "-" ? "−" : "+";
+		}
+
+		function enterDigit(digit) {
+			if (shouldStartNewValue || currentValue === "Error") {
+				currentValue = digit;
+				shouldStartNewValue = false;
+				expressionText = "";
+			} else if (currentValue === "0") {
+				currentValue = digit;
+			} else if (currentValue.replace("-", "").length < 14) {
+				currentValue += digit;
+			}
+		}
+
+		function calculate(left, right, operator) {
+			if (operator === "+") return left + right;
+			if (operator === "-") return left - right;
+			if (operator === "*") return left * right;
+			if (operator === "/") return right === 0 ? null : left / right;
+			return right;
+		}
+
+		function chooseOperator(operator) {
+			const value = Number(currentValue);
+			if (pendingOperator && !shouldStartNewValue) {
+				const result = calculate(storedValue, value, pendingOperator);
+				if (result === null || !Number.isFinite(result)) {
+					currentValue = "Error";
+					storedValue = null;
+					pendingOperator = null;
+					shouldStartNewValue = true;
+					return;
+				}
+				currentValue = formatNumber(result);
+			}
+			storedValue = Number(currentValue);
+			pendingOperator = operator;
+			shouldStartNewValue = true;
+			expressionText = "";
+			lastOperator = null;
+			lastOperand = null;
+		}
+
+		function equals() {
+			let operator = pendingOperator;
+			let operand = Number(currentValue);
+			let left = storedValue;
+			if (!operator && lastOperator) {
+				operator = lastOperator;
+				operand = lastOperand;
+				left = Number(currentValue);
+			}
+			if (!operator || left === null) return;
+
+			const result = calculate(left, operand, operator);
+			expressionText = `${formatNumber(left)} ${operatorSymbol(operator)} ${formatNumber(operand)} =`;
+			if (result === null || !Number.isFinite(result)) {
+				currentValue = "Error";
+			} else {
+				currentValue = formatNumber(result);
+				lastOperator = operator;
+				lastOperand = operand;
+			}
+			storedValue = null;
+			pendingOperator = null;
+			shouldStartNewValue = true;
+		}
+
+		function clear() {
+			currentValue = "0";
+			storedValue = null;
+			pendingOperator = null;
+			shouldStartNewValue = false;
+			lastOperator = null;
+			lastOperand = null;
+			expressionText = "";
+		}
+
+		function activate(button) {
+			if (button.dataset.digit !== undefined) enterDigit(button.dataset.digit);
+			if (button.dataset.operator) chooseOperator(button.dataset.operator);
+			if (button.dataset.action === "clear") clear();
+			if (button.dataset.action === "decimal") {
+				if (shouldStartNewValue || currentValue === "Error") {
+					currentValue = "0.";
+					shouldStartNewValue = false;
+					expressionText = "";
+				} else if (!currentValue.includes(".")) {
+					currentValue += ".";
+				}
+			}
+			if (button.dataset.action === "sign" && currentValue !== "0" && currentValue !== "Error") {
+				currentValue = currentValue.startsWith("-") ? currentValue.slice(1) : `-${currentValue}`;
+			}
+			if (button.dataset.action === "percent" && currentValue !== "Error") {
+				currentValue = formatNumber(Number(currentValue) / 100);
+			}
+			if (button.dataset.action === "equals") equals();
+			render();
+		}
+
+		keys.addEventListener("click", (event) => {
+			const button = event.target.closest("button");
+			if (button) activate(button);
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (/^[0-9]$/.test(event.key)) enterDigit(event.key);
+			else if (["+", "-", "*", "/"].includes(event.key)) chooseOperator(event.key);
+			else if (event.key === ".") activate({ dataset: { action: "decimal" } });
+			else if (event.key === "Enter" || event.key === "=") equals();
+			else if (event.key === "Backspace") {
+				currentValue = currentValue.length > 1 ? currentValue.slice(0, -1) : "0";
+				shouldStartNewValue = false;
+			} else if (event.key === "Escape") clear();
+			else return;
+			event.preventDefault();
+			render();
+		});
+
+		render();
+	</script>
+</body>
+</html>

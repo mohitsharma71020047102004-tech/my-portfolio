@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            day6: advance form components 
+        </title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body{
+                background-color: #11f578;
+                color:#e10303;
+                font-family: Arial, sans-serif;
+                margin: 0;
+                min-height: 100vh;
+                min-height: 100svh;
+                display:flex;
+                justify-content: center;
+            }
+            .form-card{
+                background-color: #080909;
+                padding: clamp(28px, 6vw, 80px);
+                width: 100%;
+                min-height: 100vh;
+                min-height: 100svh;
+                border: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .form-card > * {
+                width: min(100%, 900px);
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .form-title {
+            margin-top: 0px;
+            margin-bottom: 8px;
+            font-size: 24px;
+            color: #38bdf8;            /* Sky blue header color accent */
+        }
+
+        .form-desc {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .form-card form {
+            width: min(100%, 900px);
+            margin: 0 auto;
+        }
+        .profile-section {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 190px;
+            column-gap: 24px;
+            align-items: stretch;
+        }
+        .profile-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #cbd5e1;
+            margin: 16px 0 6px;
+        }
+        .profile-field input {
+            width: 100%;
+        }
+        .photo-upload {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            min-height: 150px;
+            margin-top: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 2px dashed #475569;
+            border-radius: 10px;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            cursor: pointer;
+        }
+        .photo-upload:hover {
+            border-color: #38bdf8;
+        }
+        .photo-upload input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+        .photo-upload:focus-within {
+            outline: 2px solid #38bdf8;
+            outline-offset: 2px;
+        }
+        .photo-preview {
+            width: 80px;
+            height: 80px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 2px solid #475569;
+            border-radius: 50%;
+            background: #1e293b;
+            color: #38bdf8;
+            font-size: 30px;
+        }
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .photo-hint {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        label {
+            display: block;            /* Forces labels to sit on a separate line above fields */
+            font-size: 13px;
+            font-weight: bold;
+            color: #cbd5e1;
+            margin-bottom: 6px;        /* Small gap shield before input field starts */
+            margin-top: 16px;          /* Separates form sections cleanly */
+        }
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;               /* Stretches element to line up with full card width */
+            padding: 10px;             /* Internal air bag spacing cushion inside field */
+            background-color: #0f172a; /* Dark background matching page space */
+            border: 1px solid #475569; /* Slate outline frame border line */
+            border-radius: 6px;
+            color: white;
+            font-size: 15px;
+            box-sizing: border-box;    /* Crucial knob: forces padding measurements to stay inside box limits */
+        }
+        /* Focus Highlight Ring Variable */
+        input:focus, select:focus {
+            outline: 2px solid #38bdf8; /* Blue highlight outline indicator when user clicks inside */
+        }
+
+        /* 👑 Checkbox Spacing Group Wrapper */
+        .checkbox-group {
+            display: flex;
+            align-items: center;          /* Aligns checkbox and label text on the same horizontal line */
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .checkbox-group input {
+            width: 18px;               /* Larger clickable toggle scale */
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* 👑 The Submit Trigger Action Button */
+        .submit-btn {
+            background-color: #fbfcfc; /* Vibrant call to action theme background */
+            color: #0f172a;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;           /* Pointing hand indicator overlay on mouse hover */
+            margin-top: 28px;          /* External margin shield pushing away from settings */
+            transition: background-color 1s;
+        }
+
+        .submit-btn:hover {
+            background-color: #0ea5e9; /* Darker blue color switch effect when mouse hovers over */
+        }
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 28px 20px;
+            }
+            .profile-section {
+                grid-template-columns: minmax(0, 1fr) 120px;
+                column-gap: 14px;
+            }
+            .photo-upload {
+                min-height: 140px;
+            }
+            .photo-preview {
+                width: 64px;
+                height: 64px;
+            }
+        }
+        @media (max-width: 380px) {
+            .profile-section {
+                grid-template-columns: minmax(0, 1fr) 100px;
+                column-gap: 10px;
+            }
+            .photo-upload {
+                padding: 8px;
+            }
+        }
+        </style>
+    </head>
+    <body>
+        
+        <!-- 🧱 Visual Data Intake Card Node -->
+    <div class="form-card">
+        <h2 class="form-title">Create Developer Profile</h2>
+        <p class="form-desc">Configure your system identifiers before passing metadata configurations live over the network.</p>
+
+        <!-- Semantic Form Component wrapper tag -->
+        <form>
+            <div class="profile-section">
+                <div class="profile-field">
+                    <label for="devName">Developer Full Name</label>
+                    <input type="text" id="devName" placeholder="e.g. Mohit Sharma">
+                </div>
+
+                <div class="profile-field">
+                    <label for="devAge">Age Verification</label>
+                    <input type="number" id="devAge" placeholder="Enter age number">
+                </div>
+
+                <label class="photo-upload" for="profilePhoto">
+                    <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*">
+                    <span class="photo-preview" id="photoPreview" aria-hidden="true">+</span>
+                    <span id="photoLabel">Add profile photo</span>
+                    <span class="photo-hint">Choose an image</span>
+                </label>
+            </div>
+
+            <!-- Input Area 3: Array Selector Options Menu -->
+            <label for="devTrack">Specialization Department</label>
+            <select id="devTrack">
+                <option value="frontend">Frontend Specialization Layer</option>
+                <option value="backend">Backend Infrastructure Logic</option>
+                <option value="fullstack">Full-Stack System Architecture</option>
+            </select>
+            <!-- Input Area 4: Binary Checkbox Condition Switch -->
+            <div class="checkbox-group">
+                <input type="checkbox" id="termsAgree">
+                <label for="termsAgree" style="margin: 0;">I verify system configurations look secure</label>
+            </div>
+
+            <!-- Ultimate Execution Submit Switch Button -->
+            <button type="submit" class="submit-btn">Compile & Submit Profile</button>
+
+        </form>
+    </div>
+
+    <script>
+        const profilePhotoInput = document.getElementById("profilePhoto");
+        const photoPreview = document.getElementById("photoPreview");
+        const photoLabel = document.getElementById("photoLabel");
+        let previewUrl;
+
+        profilePhotoInput.addEventListener("change", () => {
+            const [photo] = profilePhotoInput.files;
+            if (!photo) {
+                return;
+            }
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+            }
+
+            previewUrl = URL.createObjectURL(photo);
+            const previewImage = document.createElement("img");
+            previewImage.src = previewUrl;
+            previewImage.alt = "";
+            photoPreview.replaceChildren(previewImage);
+            photoLabel.textContent = photo.name;
+        });
+    </script>
+    </body>
+</html>

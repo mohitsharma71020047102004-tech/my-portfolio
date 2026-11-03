@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>day9:mobile-first architecture</title>
+        <style>
+            :root {
+                --bg-dark: #1e293b;        /* Deep slate dark background */
+                --bg-card: #0f172a;
+                --text-light: #ffffff;
+                --text-grey:#94a3b8;
+                --accent-orange:#f97316;
+            }
+
+        /* 📱 BASELINE RULES: Optimized strictly for mobile phone screens first */
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: Arial, sans-serif;
+            padding: 20px;            /* Faint padding so cards don't hit phone screen edges */
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .layout-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-banner {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 16px;
+        }
+
+        .main-title {
+            color: var(--accent-orange);
+            font-size: 24px;
+            margin-top: 0;
+        }
+
+        /* 🚨 MOBILE BASE: Elements stack in 1 long vertical column by default */
+        .content-layout {
+            display: flex;
+            flex-direction: column;   /* Forces components to stack vertically on phones */
+            gap: 20px;
+        }
+
+        .feed-section {
+            background-color: var(--bg-card);
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .sidebar-panel {
+            background-color: #020617; /* Deep black container for utility info */
+            border: 1px solid #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* 💻 THE LAPTOP BREAKPOINT SWITCH (For screens wider than 768px) */
+        @media (min-width: 768px) {
+            body {
+                padding: 40px;        /* Increases spatial cushion on wide desktop monitors */
+            }
+
+            .main-title {
+                font-size: 32px;      /* Blows up title typography size gracefully for laptops */
+            }
+
+            /* Transforms the vertical column into a professional dual-column side-by-side split! */
+            .content-layout {
+                display: grid;
+                grid-template-columns: 2fr 1fr; /* Main feed gets 2 shares of space, sidebar gets 1 share */
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout-wrapper">
+        
+        <!-- Semantic Header Block -->
+        <header class="header-banner">
+            <h1 class="main-title">📱 System Adaptive Portal</h1>
+            <p style="color: var(--text-gray); margin: 0;">Day 9: Processing layout configurations across shifting viewports.</p>
+        </header>
+
+        <!-- The Responsive Grid Workspace -->
+        <div class="content-layout">
+            
+            <!-- Left Side Core Content Arena -->
+            <main class="feed-section">
+                <h1>Primary Engineering Feed</h1>
+                <p>This layout box container automatically handles your main platform data assets. On a mobile phone screen, it takes up full screen tracking width. On your MacBook display canvas, it seamlessly locks to the left side while sharing space with your tracking utilities toolbar.</p>
+            </main>
+
+            <!-- Right Side Utility Toolbar Panel -->
+            <aside class="sidebar-panel">
+                <h3 style="color: var(--accent-orange); margin-top: 0;">System Utilities</h3>
+                <p style="font-size: 14px; color: var(--text-gray);">Status: Network Secure</p>
+                <p style="font-size: 14px; color: var(--text-gray);">Server Logic: Tier 1 Active</p>
+            </aside>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+

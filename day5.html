@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>day5: semantic layout architecture </title>
+        <style>
+            body {
+                background-color: #f5f3e8;
+                color: #989797;
+                font-family: Arial, sans-serif;
+                margin: 100px;
+                padding: 0px;
+                line-height: 1.6;
+                nav {
+                    background-color:#1e293b;
+                    border-bottom: 10px solid #000000;
+                    padding: 10px 20px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                
+                }
+                .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-top: 20px;            /* Sky blue branding accent color */
+        }
+
+        /* 👑 Main Content Block Layout */
+        main {
+            padding: 10px 30px 30px 30px;
+            max-width: 1000px;
+            margin-top: 10px;            /* Centers the entire content block horizontally */
+        }
+
+        /* 👑 Content Categories Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 10px;
+        }
+        /* 👑 Isolated Article Units */
+        article {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 👑 Corporate Base Panel */
+        footer {
+            background-color: #020617;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            margin-top: 60px;
+        }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+        <div class="logo">🚀 Mohit FullStack Labs</div>
+        <div>Status: Tier 1 Active</div>
+    </nav>
+     <main>
+        <header>
+            <h1>Day 5: Semantic Systems Dashboard</h1>
+            <p>Exploring production-level code organization and structural hierarchies.</p>
+        </header>
+        <section class="content-grid">
+
+            <!-- Independent Article Entry 1 -->
+            <article>
+                <h3>System Architecture</h3>
+                <p>Learn how frontend elements transfer data payloads down through logical routers into cloud environments.</p>
+            </article>
+            <article>
+                <h3>UI Spacing Rules</h3>
+                <p>Mastering structural boundaries, alignment margins, and internal box positioning variables efficiently.</p>
+            </article>
+   </section>
+    </main>
+
+    <!-- 🔒 Corporate Footer Section -->
+    <footer>
+        &copy; 2026 Mohit Sharma Labs. All rights reserved into local disk drive workspace.
+    </footer>
+    </body>
+</html>
