@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tier 1 Practical Revision</title>
+  <link rel="stylesheet" href="style.css" />
+<style>/* 1. Design Tokens (:root) & Box Model Reset */
+:root {
+  --bg-dark: #0f172a;
+  --card-bg: #1e293b;
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* 2. Centered Container Boundary */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 3. 1D Alignment with Flexbox */
+.navbar {
+  background-color: var(--card-bg);
+  padding: 16px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+/* 4. Hero & Micro-Interaction Button */
+.hero {
+  text-align: center;
+  padding: 64px 0;
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--accent);
+  color: #0f172a;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+/* 5. 2D Responsive Layout with CSS Grid */
+.projects-section {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.projects-section h2,
+.contact-section h2 {
+  margin-bottom: 24px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  transition: transform 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* 6. Form Box Model & Mobile-First Media Query */
+.contact-section {
+  padding: 40px 0 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.contact-form input {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background-color: var(--card-bg);
+  color: var(--text-light);
+}
+
+.footer {
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid #334155;
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- 1D Flexbox Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">DevPortfolio</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Building Full-Stack Web Apps</h1>
+      <p>Practicing Semantic HTML, CSS Box Model, Flexbox, Grid, and Git.</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </section>
+
+    <!-- 2D CSS Grid Section -->
+    <section id="projects" class="projects-section">
+      <h2>Featured Projects</h2>
+      <div class="project-grid">
+        <article class="card">
+          <h3>Portfolio Website</h3>
+          <p>Responsive layout built with HTML5, CSS Grid, and Flexbox.</p>
+        </article>
+        <article class="card">
+          <h3>Product Card UI</h3>
+          <p>E-commerce card styling using Box Model spacing and hover transitions.</p>
+        </article>
+        <article class="card">
+          <h3>Landing Page</h3>
+          <p>Mobile-first design using CSS custom variables and media queries.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Semantic Form Section -->
+    <section id="contact" class="contact-section">
+      <h2>Get In Touch</h2>
+      <form class="contact-form">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required />
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Tier 1 Revision Build</p>
+  </footer>
+
+</body>
+</html>
