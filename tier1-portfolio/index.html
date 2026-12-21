@@ -218,6 +218,9 @@ body {
         <input type="email" id="email" placeholder="you@example.com" required />
 
         <button type="submit" class="btn">Send Message</button>
+        
+<p id="status-msg" style="color: #4ade80; font-weight: 600;"></p>
+
       </form>
     </section>
   </main>
@@ -225,6 +228,22 @@ body {
   <footer class="footer">
     <p>&copy; 2026 Tier 1 Revision Build</p>
   </footer>
+<script>
+  const myForm = document.querySelector(".contact-form");
+  const statusMsg = document.querySelector("#status-msg");
+
+  myForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const userName = document.querySelector("#name").value;
+
+    // Put green text directly inside the empty <p> tag!
+    statusMsg.textContent = "Thanks, " + userName + "! Your message has been received.";
+
+    // Clear the form boxes
+    myForm.reset();
+  });
+</script>
+
 
 </body>
 </html>
