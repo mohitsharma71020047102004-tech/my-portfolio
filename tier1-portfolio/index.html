@@ -234,16 +234,17 @@ body {
 
   myForm.addEventListener("submit", function(event) {
     event.preventDefault();
-    const userName = document.querySelector("#name").value;
+    const userName = document.querySelector("#name").value.trim();
 
-    // Put green text directly inside the empty <p> tag!
-    statusMsg.textContent = "Thanks, " + userName + "! Your message has been received.";
-
-    // Clear the form boxes
-    myForm.reset();
+    if (userName.length < 5) {
+      statusMsg.style.color = "#f87171";
+      statusMsg.textContent = "Name must be at least 5 letters long.";
+    } else {
+      statusMsg.style.color = "#4ade80";
+      statusMsg.textContent = "Thanks, " + userName + "! Your message has been received.";
+      myForm.reset();
+    }
   });
 </script>
-
-
 </body>
 </html>
